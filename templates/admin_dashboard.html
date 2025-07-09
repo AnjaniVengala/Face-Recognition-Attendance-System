@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Admin Dashboard - FRAMS</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link href="https://fonts.googleapis.com/css?family=Baloo+Bhai|Bree+Serif&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Bree Serif', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background-color: #0c5460 !important;
+        }
+        
+        .navbar-brand img {
+            height: 35px;
+            width: 40px;
+            margin-right: 10px;
+        }
+        
+        .navbar-brand, .navbar-nav li {
+            color: white !important;
+            font-size: 1.2rem;
+        }
+        
+        .dashboard-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 50px 20px;
+        }
+        
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .dashboard-card h2 {
+            color: #0c5460;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+        
+        .dashboard-card p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-dashboard {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+        }
+        
+        .btn-register {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+        
+        .btn-register:hover {
+            background: linear-gradient(45deg, #45a049, #4CAF50);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .btn-attendance {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+        }
+        
+        .btn-attendance:hover {
+            background: linear-gradient(45deg, #1976D2, #2196F3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .btn-view {
+            background: linear-gradient(45deg, #FF9800, #F57C00);
+        }
+        
+        .btn-view:hover {
+            background: linear-gradient(45deg, #F57C00, #FF9800);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .btn-logout {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+            font-size: 1rem;
+            padding: 10px 20px;
+            margin-top: 20px;
+        }
+        
+        .btn-logout:hover {
+            background: linear-gradient(45deg, #d32f2f, #f44336);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="/static/images/key-person.png" alt="icon">
+            Face Recognition Attendance System
+        </a>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <span class="navbar-text">Welcome, Admin!</span>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+        <h2>Admin Dashboard</h2>
+        <p>Choose an option to manage the attendance system:</p>
+        
+        <a href="/register_student" class="btn-dashboard btn-register">
+            <i class="fas fa-user-plus"></i> Register New Student
+        </a>
+        
+        <a href="/attendance" class="btn-dashboard btn-attendance">
+            <i class="fas fa-camera"></i> Punch Attendance
+        </a>
+        
+        <a href="/students_list" class="btn-dashboard btn-view">
+            <i class="fas fa-users"></i> View All Students
+        </a>
+        
+        <a href="/attendance_records" class="btn-dashboard btn-view">
+            <i class="fas fa-table"></i> View Attendance Records
+        </a>
+        
+        <a href="/logout" class="btn-dashboard btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</div>
+
+
+</body>
+</html>

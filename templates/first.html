@@ -2,38 +2,49 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    <title>Document</title>
-</head>
-<style>
-     #page::before{
-        content: "";
-        position: absolute;
-        background: url("{{url_for('static',filename='bg-test9.jpg')}}") no-repeat center center/cover;
-        width: 100%;
-        height: 100%;
-        z-index: -1;
-        opacity: 0.5;
-        width: 100%;
-        height: 100%;
-    }
-  
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance Marked</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 
-</style>
+    <style>
+        #page::before {
+            content: "";
+            position: absolute;
+            background: url("{{ url_for('static', filename='bg-test9.jpg') }}") no-repeat center center/cover;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
 <body>
     <section id="page">
-    <div class="container" style="text-align: center;color: brown;">
-        <br><br><br><br>
-    <h1><strong> Attendance has been marked successfully!</strong></h1>
-    <br><br><br><br>
-    <form action="/" method="GET">
-    <button class="btn btn-primary">Go to main Page</button>
+        <div class="container text-center" style="color: brown; margin-top: 100px;">
+            <h1><strong>Attendance has been marked successfully!</strong></h1>
+            <br><br>
+            <form action="/dashboard" method="GET">
+                <button class="btn btn-primary">Go to Main Page</button>
+            </form>
+            <br>
+            <p>You will be redirected automatically in <span id="countdown">5</span> seconds...</p>
+        </div>
+    </section>
 
-</form>
-</div>
-</section>
+    <script>
+        let seconds = 5;
+        let countdown = document.getElementById('countdown');
+        setInterval(function () {
+            seconds--;
+            countdown.textContent = seconds;
+            if (seconds <= 0) {
+                window.location.href = "/";
+            }
+        }, 1000);
+    </script>
 </body>
 </html>

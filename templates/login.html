@@ -1,50 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>x
-    <title>Face Attendance Management System</title>
+<head>
+    <title>Face Attendance Management System - Admin Login</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!--<link rel="stylesheet" href="/static/css/bootstrap.min.css">
-    <link rel="icon" href="/static/images/label.svg">
-    <link rel="stylesheet" href="/static/css/index.css">
-    <script src="/static/js/jquery.min.js"></script>
-    <script src="/static/js/popper.min.js"></script>
-    <script src="/static/js/bootstrap.min.js"></script>
-    <script src="/static/js/script.js"></script>
-    -->
+    
+    <link href="https://fonts.googleapis.com/css?family=Baloo+Bhai|Bree+Serif&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" 
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Bree Serif', serif;
+            background-color: #f2f2f2;
+        }
+        nav {
+            background-color: #0c5460;
+        }
+        .navbar-brand img {
+            height: 35px;
+            width: 40px;
+            margin-right: 10px;
+        }
+        .navbar-brand, .navbar-nav li {
+            color: white;
+            font-size: 1.2rem;
+        }
+        .navbar-nav .navbar-brand span {
+            color: white;
+        }
+        #login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+        .login-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        .login-card h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .login-card input[type="text"],
+        .login-card input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .login-card input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #0c5460;
+            color: white;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
 </head>
+
 <body>
-<nav class="navbar navbar-expand-sm bg-info navbar-dark fixed-top">
-        <div class="container-fluid">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="/">
-                    <img src="/static/images/key-person.png" alt="icon" style="height:35px;width:40px;">
-                    Face Recognition Based Attendance System
-                </a>
-            </div>
 
-            <ul class="nav navbar-nav navbar-right">
-                <li class="navbar-brand" id="nav-brand"><span>
-                    Made with <span style="color: #e25555;">&#9829;</span> by Amlan Mohanty </span>
-                </li>
-                <li class="navbar-brand"><span id='login_info'>
-                    </span>
-                </li>
-            </ul>
-        </div>
-    </nav>
-    <div class='container-fluid' id="cont">
-        <div class='bg-light card' id="cont2">
-            <br>
-            <h3> Login Here !!</h3>
-            <input type='text' id='username' placeholder="username" style="padding:5px 0px;margin:5px 0px;"> <br>
-
-            <input type='password' id='password' placeholder='password' style="padding:5px 0px;margin:5px 0px;"><br>
-            <input type='submit' id='lgn_btn' onclick="login()"> <br>
-
-
-        </div>
+<nav class="navbar navbar-expand-sm fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <img src="/static/images/key-person.png" alt="icon">
+            Face Recognition Based Attendance System
+        </a>
+        
     </div>
+</nav>
+
+<section id="login-container">
+    <div class="login-card">
+        <h3>Admin Login</h3>
+        <form method="POST" action="/login">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="submit" value="Login">
+        </form>
+    </div>
+</section>
 
 </body>
 </html>
