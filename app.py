@@ -230,12 +230,35 @@ def attendance_data():
     if 'admin' not in session:
         return redirect('/')
 
+    start_date = request.args.get('start_date')
+    end_date = request.args.get('end_date')
+    student_reg_no = request.args.get('student_reg_no')
+    
+    # If no dates are provided, default to today's date
+    if not start_date or not end_date:
+        today = datetime.now().strftime("%Y-%m-%d")
+        start_date = today
+        end_date = today
+
     with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row # This allows us to access columns by name
         c = conn.cursor()
-        c.execute("SELECT * FROM Attendance")
+        
+        query = "SELECT * FROM Attendance WHERE Date BETWEEN ? AND ?"
+        params = [start_date, end_date]
+
+        if student_reg_no:
+            query += " AND RegisterNo=?"
+            params.append(student_reg_no)
+
+        c.execute(query, params)
         rows = c.fetchall()
 
-    return render_template('attendance_records.html', rows=rows)
+    return render_template('attendance_records.html', 
+                           rows=rows,
+                           start_date=start_date,
+                           end_date=end_date,
+                           student_reg_no=student_reg_no)
 
 
 @app.route('/logout')

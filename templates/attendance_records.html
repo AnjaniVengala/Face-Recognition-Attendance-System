@@ -1,42 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <title>Complete Attendance Records</title>
-    <meta charset="utf-8">
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <title>Attendance Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .header h2 {
+            margin: 0;
+            color: #333;
+        }
+        .header a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+        .filter-form label {
+            margin-right: 5px;
+        }
+        .filter-form input[type="date"], .filter-form input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .filter-form button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .filter-form button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .no-records {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+        }
+        .back-button {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
 </head>
 <body>
-<div class="container">
-    <h2 class="text-center mt-4">All Attendance Records</h2>
-    <table class="table table-bordered table-striped mt-4">
-        <thead>
-            <tr>
-                <th>Register No</th>
-                <th>Name</th>
-                <th>Class</th>
-                <th>Section</th>
-                <th>Time</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for row in rows %}
-            <tr>
-                <td>{{ row[0] }}</td>
-                <td>{{ row[1] }}</td>
-                <td>{{ row[2] }}</td>
-                <td>{{ row[3] }}</td>
-                <td>{{ row[4] }}</td>
-                <td>{{ row[5] }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="container">
+        <div class="header">
+            <h2>Attendance Records</h2>
+            <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
 
-    <form action="/dashboard" method="GET">
-        <button class="btn btn-primary">Back to Dashboard</button>
-    </form>
-</div>
+        <form method="GET" action="{{ url_for('attendance_data') }}" class="filter-form">
+            <div>
+                <label for="start_date">Start Date:</label>
+                <input type="date" id="start_date" name="start_date" value="{{ start_date if start_date else '' }}">
+            </div>
+            <div>
+                <label for="end_date">End Date:</label>
+                <input type="date" id="end_date" name="end_date" value="{{ end_date if end_date else '' }}">
+            </div>
+            <div>
+                <label for="student_reg_no">Student Reg No:</label>
+                <input type="text" id="student_reg_no" name="student_reg_no" value="{{ student_reg_no if student_reg_no else '' }}" placeholder="e.g., 12345">
+            </div>
+            <button type="submit">Filter</button>
+            <a href="{{ url_for('attendance_data') }}" class="button">Today's Attendance</a>
+        </form>
+
+        {% if rows %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Register No</th>
+                        <th>Name</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Time</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row['RegisterNo'] }}</td>
+                            <td>{{ row['Name'] }}</td>
+                            <td>{{ row['Class'] }}</td>
+                            <td>{{ row['Section'] }}</td>
+                            <td>{{ row['Time'] }}</td>
+                            <td>{{ row['Date'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-records">No attendance records found for the selected criteria.</p>
+        {% endif %}
+
+    </div>
 </body>
 </html>
